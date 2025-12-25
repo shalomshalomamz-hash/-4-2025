@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>היסטוריה של היהדות</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+            color: #333;
+            text-align: center;
+            padding: 20px;
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        .date {
+            font-size: 1.2em;
+            margin-bottom: 20px;
+        }
+        .event {
+            background-color: #fff;
+            padding: 15px;
+            margin: 10px auto;
+            max-width: 600px;
+            border-radius: 8px;
+            box-shadow: 0 0 5px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <h1>היסטוריה של היהדות</h1>
+    <div class="date" id="current-date"></div>
+    <div class="event" id="today-event"></div>
+
+    <script>
+        // הצגת התאריך הנוכחי
+        const dateElement = document.getElementById('current-date');
+        const today = new Date();
+        dateElement.innerText = `היום: ${today.toLocaleDateString('he-IL')}`;
+
+        // רשימת אירועים לדוגמא (אפשר להוסיף עוד)
+        const events = {
+            "12/25": "מאורע חשוב בהיסטוריה היהודית ביום הזה.",
+            "1/1": "תחילת שנה חדשה – אירוע יהודי מיוחד.",
+            "5/15": "אירוע גדול שקרה בתולדות העם היהודי.",
+            "9/30": "היסטוריה יהודית מהיום הזה.",
+        };
+
+        // קבלת היום והחודש
+        const key = `${today.getMonth()+1}/${today.getDate()}`;
+        const todayEventElement = document.getElementById('today-event');
+
+        if(events[key]) {
+            todayEventElement.innerText = events[key];
+        } else {
+            todayEventElement.innerText = "אין אירועים מיוחדים להיום.";
+        }
+    </script>
+</body>
+</html>
